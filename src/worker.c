@@ -23,6 +23,10 @@
 #include <acfutils/worker.h>
 #include <acfutils/time.h>
 
+#if	IBM
+#include <mmsystem.h>
+#endif
+
 #if	!IBM
 #include <signal.h>
 #endif
