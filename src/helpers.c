@@ -1444,13 +1444,15 @@ remove_directory(const char *dirname)
 		}
 	}
 	closedir(dp);
+	dp = NULL;
 	if (rmdir(dirname) != 0) {
 		logMsg("Error removing %s: %s", dirname, strerror(errno));
 		goto errout;
 	}
 	return (B_TRUE);
 errout:
-	closedir(dp);
+	if (dp != NULL)
+		closedir(dp);
 	return (B_FALSE);
 #endif	/* !IBM */
 }
